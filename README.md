@@ -3,3 +3,5 @@
 ℹ️ **This project is no longer maintained. It is kept here for archival purposes only.**
 
 # Learning Clean Architecture
+
+Architecture notes, spikes, and patterns in TS.
