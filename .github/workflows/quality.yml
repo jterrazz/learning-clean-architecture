@@ -1,41 +1,17 @@
 name: Quality Pipeline
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main
-      - develop
+    branches: [main, develop]
+
+permissions:
+  contents: read
 
 jobs:
-  unit-tests:
-    name: Unit Tests
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Set up repository
-        uses: actions/checkout@v2
-
-      - name: Run unit tests
-        shell: bash
-        run: bash scripts/docker.sh test:unit
-
-  integration-tests:
-    name: Integration Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v2
-
-      - name: Run integration tests
-        shell: bash
-        run: bash scripts/docker.sh test:integration
-
-  linter:
-    name: Linter
-    runs-on: ubuntu-latest
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v2
-
-      - name: Run linter
-        shell: bash
-        run: bash scripts/docker.sh lint
+      - uses: actions/checkout@v7
+      - run: make check

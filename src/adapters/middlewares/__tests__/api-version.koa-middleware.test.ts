@@ -8,12 +8,13 @@ describe('apiVersionKoaMiddleware', () => {
         // Given
         const apiVersion = '1.0.0';
         const mockOfCtx = mock<Koa.Context>();
+        const set = jest.spyOn(mockOfCtx, 'set');
         const apiVersionKoaMiddleware = apiVersionKoaMiddlewareFactory(apiVersion);
 
         // When
         await apiVersionKoaMiddleware(mockOfCtx, jest.fn());
 
         // Then
-        expect(mockOfCtx.set).toHaveBeenCalledWith('api-version', apiVersion);
+        expect(set).toHaveBeenCalledWith('api-version', apiVersion);
     });
 });

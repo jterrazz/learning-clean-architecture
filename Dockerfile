@@ -1,8 +1,6 @@
-FROM node:18-alpine
+FROM node:24-bookworm
 
 WORKDIR /home
-
-RUN apk add --no-cache --upgrade bash
 
 # Step 1: Install Dependencies
 COPY ./package.json .

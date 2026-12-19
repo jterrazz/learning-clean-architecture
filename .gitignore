@@ -16,3 +16,5 @@ src/configuration/values/local.yml
 node_modules/
 .yarn
 yarn-error*
+
+.artifacts/
