@@ -16,8 +16,8 @@ export type Configuration = {
 export const configurationFactory = (environment: string): Configuration => {
     process.env.NODE_CONFIG_DIR = './src/configuration/values';
 
-    const config = require('config'); // eslint-disable-line @typescript-eslint/no-var-requires
-    const versionFromPackage = require('../../package.json').version; // eslint-disable-line @typescript-eslint/no-var-requires
+    const config = require('config');
+    const versionFromPackage = require('../../package.json').version;
 
     const applicationConfiguration = config.get('APPLICATION') as object;
     // const servicesConfiguration = config.get('SERVICES') as object;

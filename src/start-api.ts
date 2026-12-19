@@ -19,4 +19,4 @@ export const startApi = async () => {
     }
 };
 
-void startApi().then(); // eslint-disable-line promise/valid-params
+void startApi().then();

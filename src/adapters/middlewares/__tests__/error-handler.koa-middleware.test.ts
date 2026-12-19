@@ -29,7 +29,7 @@ describe('errorHandlerKoaMiddleware()', () => {
     test('should respond with 500 when NotFoundError is thrown', async () => {
         // Given
         const mockOfCtx = mock<Context>();
-        const mockOfNext = jest.fn().mockRejectedValue(new NotFoundError('error'));
+        const mockOfNext = jest.fn().mockRejectedValue(new NotFoundError(new Error('error')));
 
         // When
         await errorHandlerKoaMiddleware(mockOfCtx, mockOfNext);
@@ -46,7 +46,7 @@ describe('errorHandlerKoaMiddleware()', () => {
         const mockOfCtx = mock<Context>();
         const mockOfNext = jest
             .fn()
-            .mockRejectedValue(new ExposedError(new NotFoundError('error')));
+            .mockRejectedValue(new ExposedError(new NotFoundError(new Error('error'))));
 
         // When
         await errorHandlerKoaMiddleware(mockOfCtx, mockOfNext);

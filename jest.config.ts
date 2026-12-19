@@ -9,8 +9,9 @@ const configuration = {
         prefix: '<rootDir>/',
     }),
     testMatch: ['<rootDir>/(src|tests)/**/?(*.)+(spec|test).ts?(x)'],
+    transformIgnorePatterns: ['/node_modules/(?!config/)'],
     transform: {
-        '^.+\\.(t|j)sx?$': '@swc/jest',
+        '^.+\\.(?:[tj]sx?|mjs)$': '@swc/jest',
     },
 };
 

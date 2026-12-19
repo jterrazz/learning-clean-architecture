@@ -35,6 +35,6 @@ describe('logger', () => {
         const loggedMessage = stdoutSpy.mock.calls[0][0] as string;
         expect(loggedMessage).toMatch(/info/);
         expect(loggedMessage).toMatch(/Test message in development/);
-        expect(loggedMessage).toMatch(/\u001b\[.*?m/g); // Detect ANSI color codes
+        expect(loggedMessage).toMatch(new RegExp(String.fromCharCode(27) + '\\[.*?m', 'g')); // Detect ANSI color codes
     });
 });

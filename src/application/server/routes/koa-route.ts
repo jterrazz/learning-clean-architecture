@@ -7,7 +7,7 @@ import { KoaContext, KoaDeserializer } from '@adapters/routes/koa-deserializer.a
 import { KoaSerializer } from '@adapters/routes/koa-serializer.adapter';
 import ResolvedValue = jest.ResolvedValue;
 
-export const koaRouteFactory = <T extends Controller<any, any>>( // eslint-disable-line  @typescript-eslint/no-explicit-any
+export const koaRouteFactory = <T extends Controller<any, any>>(
     logger: Logger,
     // FROM infrastructure
     controller: T,
@@ -18,7 +18,7 @@ export const koaRouteFactory = <T extends Controller<any, any>>( // eslint-disab
     return async (ctx: KoaContext): Promise<void> => {
         const getTypeSafeInputsFromKoa = getTypeSafeInputsFromKoaFactory(logger, ctx);
 
-        const input = await deserializer(getTypeSafeInputsFromKoa);
+        const input = deserializer(getTypeSafeInputsFromKoa);
         const output = await controller(input);
 
         await serializer(ctx, output);
