@@ -18,7 +18,7 @@ export const winstonLoggerFactory = (environment: Environment, level: LoggerLeve
         winston.format.timestamp(),
         winston.format.colorize(),
         winston.format.printf(({ timestamp, level, message }) => {
-            return `[${timestamp}] ${level}: ${message}`;
+            return `[${String(timestamp)}] ${level}: ${String(message)}`;
         }),
     );
 

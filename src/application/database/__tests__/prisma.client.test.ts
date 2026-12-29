@@ -1,9 +1,14 @@
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 
 import { prismaClientFactory } from '@application/database/prisma.client';
 import { PrismaLogger } from '@application/database/prisma.logger';
 
 let prismaEventHandlers: Record<string, CallableFunction> = {};
+
+jest.mock('@prisma/adapter-pg', () => ({
+    PrismaPg: jest.fn(),
+}));
 
 jest.mock('@prisma/client', () => ({
     PrismaClient: jest.fn(() => ({
@@ -27,7 +32,10 @@ describe('prismaClient', () => {
         prismaClientFactory(databaseUrl, prismaLogger);
 
         // Then
-        expect(process.env['DATABASE_URL']).toBe(databaseUrl);
+        expect(PrismaPg).toHaveBeenCalledWith({ connectionString: databaseUrl });
+        expect(PrismaClient).toHaveBeenCalledWith(
+            expect.objectContaining({ adapter: jest.mocked(PrismaPg).mock.instances[0] }),
+        );
         expect(PrismaClient).toHaveBeenCalledTimes(1);
     });
 

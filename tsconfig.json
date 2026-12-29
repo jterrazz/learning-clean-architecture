@@ -43,7 +43,7 @@
     "allowUnreachableCode": false,
     "noImplicitAny": true,
     "strictNullChecks": true,
-    "module": "Node16",
+    "module": "NodeNext",
     "target": "ES2022",
     "rootDir": ".",
     "skipLibCheck": true,
