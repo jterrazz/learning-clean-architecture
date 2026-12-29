@@ -8,8 +8,9 @@ beforeAll(async () => {
     await TestContext.database().connect();
 });
 
-afterAll(() => {
+afterAll(async () => {
     useRealTimers();
+    await TestContext.database().disconnect();
 });
 
 describe('E2E - GET /users/:id', function () {

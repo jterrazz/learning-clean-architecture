@@ -4,7 +4,6 @@ import tsconfig from './tsconfig.json' with { type: 'json' };
 
 const configuration = {
     globalSetup: '<rootDir>/tests/configuration/global-setup.ts',
-    globalTeardown: '<rootDir>/tests/configuration/global-teardown.ts',
     moduleNameMapper: pathsToModuleNameMapper(tsconfig.compilerOptions.paths, {
         prefix: '<rootDir>/',
     }),
