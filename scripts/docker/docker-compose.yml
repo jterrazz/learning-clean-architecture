@@ -14,7 +14,7 @@ services:
   open-mt-database:
     container_name: open-mt-database
     hostname: open-mt-database
-    image: postgres:15-alpine
+    image: postgres:19-alpine
     healthcheck:
       test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"]
       interval: 1s

@@ -5,3 +5,11 @@
 # Learning Clean Architecture
 
 Architecture notes, spikes, and patterns in TS.
+
+## Local database
+
+The Compose example uses PostgreSQL 19 and a fresh, disposable database.
+The image now stores its data under a versioned directory in
+`/var/lib/postgresql`. If you need records from an earlier PostgreSQL 15
+container, back them up before recreating the service and restore them
+into a new database. The example runs schema migrations only.
