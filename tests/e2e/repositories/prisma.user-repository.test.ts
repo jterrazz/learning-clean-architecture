@@ -7,6 +7,10 @@ beforeAll(async () => {
     await TestContext.database().connect();
 });
 
+afterAll(async () => {
+    await TestContext.database().disconnect();
+});
+
 describe('Prisma - User Repository', () => {
     const userRepository = applicationInjector.resolve('repositories').userRepository;
 
