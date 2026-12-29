@@ -1,13 +1,12 @@
+import { PrismaPg } from '@prisma/adapter-pg';
 import { Prisma, PrismaClient } from '@prisma/client';
 
 export const prismaClientFactory = (
     databaseUrl: string,
     prismaLogger: (level: Prisma.LogLevel, message: string) => void,
 ): PrismaClient => {
-    // Passing database URL to Prisma client
-    process.env['DATABASE_URL'] = databaseUrl;
-
     const prismaClient = new PrismaClient({
+        adapter: new PrismaPg({ connectionString: databaseUrl }),
         log: ['query', 'info', 'warn', 'error'].map((level) => ({
             emit: 'event',
             level: level as Prisma.LogLevel,

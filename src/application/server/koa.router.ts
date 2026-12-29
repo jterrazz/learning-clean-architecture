@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 
 import { getHealthKoaRouteFactory } from '@application/server/routes/health/koa.get-route';
 import { getUserByIdKoaRouteFactory } from '@application/server/routes/users/koa.get-route';

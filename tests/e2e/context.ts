@@ -1,11 +1,10 @@
 import { databaseContextFactory } from '@tests/e2e/database.context';
 import { requestContextFactory } from '@tests/e2e/request.context';
-import request from 'supertest';
 
 import { Database } from '@ports/database';
 
 export class TestContext {
-    private static requestInstance: request.SuperTest<request.Test>;
+    private static requestInstance: ReturnType<typeof requestContextFactory>;
     private static databaseInstance: Database;
 
     // Unique instance of database
@@ -18,7 +17,7 @@ export class TestContext {
     }
 
     // Unique instance of request
-    public static request(): request.SuperTest<request.Test> {
+    public static request(): ReturnType<typeof requestContextFactory> {
         if (!TestContext.requestInstance) {
             TestContext.requestInstance = requestContextFactory();
         }

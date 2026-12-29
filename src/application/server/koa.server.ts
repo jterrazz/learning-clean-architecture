@@ -1,5 +1,5 @@
 import Koa from 'koa';
-import Router from 'koa-router';
+import Router from '@koa/router';
 
 import { Logger } from '@ports/logger';
 import { Server } from '@ports/server';
