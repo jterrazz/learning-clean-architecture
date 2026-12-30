@@ -51,8 +51,8 @@
   "resolutions": {
     "**/@prisma/config/effect": "^3.22.6",
     "**/prisma/mysql2": "^3.27.0",
-    "glob": "^15.0.19",
-    "minimatch": "^11.0.30",
+    "glob": "^15.0.20",
+    "minimatch": "^11.0.31",
     "**/typed-rest-client/qs": "^6.17.2"
   }
 }
